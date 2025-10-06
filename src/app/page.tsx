@@ -1,7 +1,7 @@
 "use client";
-import { useMealsQuery } from "@/services/meals/meal.service.typs";
 import React, { Suspense } from "react";
 import Image from "next/image";
+import { useMealsQuery } from "@/services/meals/meals.service";
 
 export default function Home() {
   const { data, isLoading, error } = useMealsQuery();
@@ -33,7 +33,9 @@ export default function Home() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-2">Error Loading Meals</h2>
+          <h2 className="text-2xl font-bold text-red-600 mb-2">
+            Error Loading Meals
+          </h2>
           <p className="text-gray-600">Please try again later</p>
         </div>
       </div>
